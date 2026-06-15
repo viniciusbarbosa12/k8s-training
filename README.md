@@ -1,1 +1,40 @@
-# k8s-training
+# Task Management Workspace
+
+Workspace for a task management application.
+
+## Projects
+
+- `backend`: .NET API with PostgreSQL.
+- `frontend`: React app. Not created yet.
+
+## Backend Architecture
+
+- `backend/src/TaskManagement.Domain`: core entities.
+- `backend/src/TaskManagement.Application`: use cases, services, DTOs, and repository contracts.
+- `backend/src/TaskManagement.Infrastructure`: PostgreSQL persistence with Entity Framework Core.
+- `backend/src/TaskManagement.Api`: HTTP endpoints and API configuration.
+
+## Endpoints
+
+- `GET /health`
+- `GET /tasks`
+- `GET /tasks/{id}`
+- `POST /tasks`
+- `DELETE /tasks/{id}`
+
+## Run locally
+
+```powershell
+cd backend
+docker compose up -d
+dotnet ef database update --project src/TaskManagement.Infrastructure --startup-project src/TaskManagement.Api
+dotnet run --project src/TaskManagement.Api
+```
+
+Open `backend/src/TaskManagement.Api/TaskManagement.Api.http` to test the API from VS Code.
+
+The API expects PostgreSQL at `localhost:5432` with:
+
+- Database: `task_management`
+- User: `task_user`
+- Password: `task_password`

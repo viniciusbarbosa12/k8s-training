@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.vscode/.ropeproject/
+
+*.user
+*.suo
+
+src/**/bin/
+src/**/obj/
