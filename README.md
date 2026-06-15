@@ -12,7 +12,7 @@ Workspace for a task management application.
 - `backend/src/TaskManagement.Domain`: core entities.
 - `backend/src/TaskManagement.Application`: use cases, services, DTOs, and repository contracts.
 - `backend/src/TaskManagement.Infrastructure`: PostgreSQL persistence with Entity Framework Core.
-- `backend/src/TaskManagement.Api`: HTTP endpoints and API configuration.
+- `backend/src/TaskManagement.Api`: controllers and API configuration.
 
 ## Endpoints
 
