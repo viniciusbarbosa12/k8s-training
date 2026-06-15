@@ -43,7 +43,7 @@ npm run dev
 
 Open `backend/src/TaskManagement.Api/TaskManagement.Api.http` to test the API from VS Code.
 
-The API expects PostgreSQL at `localhost:5432` with:
+The API expects PostgreSQL at `localhost:5433` with:
 
 - Database: `task_management`
 - User: `task_user`
