@@ -3,8 +3,14 @@ obj/
 .vs/
 .vscode/.ropeproject/
 
+node_modules/
+dist/
+*.log
+
 *.user
 *.suo
 
 src/**/bin/
 src/**/obj/
+frontend/node_modules/
+frontend/dist/

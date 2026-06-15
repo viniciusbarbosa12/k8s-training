@@ -5,7 +5,7 @@ Workspace for a task management application.
 ## Projects
 
 - `backend`: .NET API with PostgreSQL.
-- `frontend`: React app. Not created yet.
+- `frontend`: React app built with Vite.
 
 ## Backend Architecture
 
@@ -24,11 +24,21 @@ Workspace for a task management application.
 
 ## Run locally
 
+Backend:
+
 ```powershell
 cd backend
 docker compose up -d
 dotnet ef database update --project src/TaskManagement.Infrastructure --startup-project src/TaskManagement.Api
 dotnet run --project src/TaskManagement.Api
+```
+
+Frontend:
+
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
 Open `backend/src/TaskManagement.Api/TaskManagement.Api.http` to test the API from VS Code.
