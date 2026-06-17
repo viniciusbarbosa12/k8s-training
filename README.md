@@ -24,16 +24,21 @@ Workspace for a task management application.
 
 ## Run locally
 
-Backend:
+Full stack with Docker:
+
+```powershell
+docker compose -f scripts/docker-compose.yml up --build
+```
+
+Backend in local development:
 
 ```powershell
 cd backend
-docker compose up -d
 dotnet ef database update --project src/TaskManagement.Infrastructure --startup-project src/TaskManagement.Api
 dotnet run --project src/TaskManagement.Api
 ```
 
-Frontend:
+Frontend in local development:
 
 ```powershell
 cd frontend

@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task-management-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: task-management-api
+  template:
+    metadata:
+      labels:
+        app: task-management-api
+    spec:
+      containers:
+        - name: api
+          image: task-management-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
