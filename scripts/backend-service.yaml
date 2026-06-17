@@ -3,11 +3,10 @@ kind: Service
 metadata:
   name: task-management-api
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: task-management-api
   ports:
     - port: 8080
       targetPort: 8080
       protocol: TCP
-      nodePort: 30080

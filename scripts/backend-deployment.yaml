@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: task-management-api
 spec:
-  replicas: 1
+  replicas: 10
   selector:
     matchLabels:
       app: task-management-api
