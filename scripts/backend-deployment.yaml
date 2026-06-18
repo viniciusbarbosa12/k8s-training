@@ -16,5 +16,22 @@ spec:
         - name: api
           image: task-management-api:latest
           imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: task-management-api-config
+            - secretRef:
+                name: task-management-api-secret
           ports:
             - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
