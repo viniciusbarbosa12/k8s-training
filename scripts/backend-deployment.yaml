@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: task-management-api
 spec:
-  replicas: 10
+  replicas: 2
   selector:
     matchLabels:
       app: task-management-api
@@ -23,15 +23,25 @@ spec:
                 name: task-management-api-secret
           ports:
             - containerPort: 8080
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 3
+            failureThreshold: 30
+
           readinessProbe:
             httpGet:
               path: /health
               port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+            periodSeconds: 3
+            failureThreshold: 1
+
           livenessProbe:
             httpGet:
               path: /health
               port: 8080
-            initialDelaySeconds: 15
-            periodSeconds: 20
+            failureThreshold: 1
+            timeoutSeconds: 1
+            periodSeconds: 5
