@@ -13,6 +13,13 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        if (bool.TryParse(configuration["UseMockRepository"], out var useMockRepository) && useMockRepository)
+        {
+            services.AddSingleton<ITaskRepository, InMemoryTaskRepository>();
+
+            return services;
+        }
+
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
 

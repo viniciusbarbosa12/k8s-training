@@ -5,4 +5,5 @@ metadata:
 data:
   ASPNETCORE_ENVIRONMENT: Production
   ASPNETCORE_URLS: http://+:8080
+  UseMockRepository: "true"
   CodigoUnico: "ABC-123"
