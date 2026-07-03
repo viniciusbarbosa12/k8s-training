@@ -50,6 +50,21 @@ spec:
             httpGet:
               path: /health
               port: 8080
-            failureThreshold: 1
-            timeoutSeconds: 1
-            periodSeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          volumeMounts:
+            - name: config
+              mountPath: /data
+              readOnly: true
+            - mountPath: /pvc
+              name: task-management-api-volume
+
+      volumes:
+        - name: config
+          configMap:
+            name: task-management-api-config
+        - name: task-management-api-volume
+          persistentVolumeClaim:
+            claimName: task-management-api-pvc
